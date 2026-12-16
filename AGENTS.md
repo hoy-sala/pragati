@@ -37,19 +37,19 @@ pragati/
 │   │   ├── config/config.go        # Env var loading
 │   │   ├── cce/cce.go              # CCE grading logic (classes 6-10)
 │   │   ├── database/db.go          # pgx pool, auto-migration runner
-│   │   ├── handlers/               # HTTP handlers (14 files, ~80 endpoints)
+│   │   ├── handlers/               # 20 Go files, 109 route registrations
 │   │   │   ├── routes.go           # Route definitions + RBAC
 │   │   │   ├── auth.go, students.go, classes.go, subjects.go,
-│   │   │   │   assessments.go, marks.go, questions.go, quizzes.go,
+│   │   │   │   categories.go, assessments.go, marks.go, questions.go,
+│   │   │   │   quiz.go, play.go, team_quiz.go, map_quiz.go,
 │   │   │   │   dashboard.go, hpc.go, mentors.go, reports.go,
-│   │   │   │   certificates.go, users.go
-│   │   ├── middleware/auth.go       # Authenticate, RequireRole, RateLimiter
+│   │   │   │   certificates.go, users.go, teachers.go, render.go
+│   │   ├── middleware/             # Authenticate, RequireRole, RateLimiter, logging
 │   │   ├── models/                 # Go structs (10 files)
-│   │   └── services/question_import/
-│   │       ├── gift.go             # Math-aware GIFT parser (state machine)
-│   │       ├── csv.go              # CSV question importer
-│   │       └── *_test.go           # 16+ tests
-│   ├── migrations/                 # 11 numbered migration pairs (.up/.down.sql)
+│   │   └── services/
+│   │       ├── question_import/    # gift.go (math-aware parser), csv.go + tests
+│   │       └── hpc/                # grades.go + tests
+│   ├── migrations/                 # 20 numbered migration pairs (.up/.down.sql)
 │   ├── seeds/staff.sql             # 12 pre-seeded staff users
 │   └── go.mod
 ├── frontend/
@@ -59,20 +59,20 @@ pragati/
 │   │   │   ├── api/client.svelte.ts   # API client (token mgmt, auto-refresh)
 │   │   │   ├── stores/auth.svelte.ts  # Auth state (Svelte 5 runes)
 │   │   │   ├── types/index.ts         # All TypeScript interfaces
-│   │   │   ├── utils/questionUtils.ts # Question type labels/colors
-│   │   │   └── components/
-│   │   │       ├── Button.svelte, Select.svelte, Pagination.svelte,
-│   │   │       │   SearchFilter.svelte, MathText.svelte
-│   │   │       └── layout/Sidebar.svelte, Search.svelte
-│   │   └── routes/                # 30+ route pages (see below)
+│   │   │   ├── utils/              # nav.ts, roles.ts, questionUtils.ts, tabs.ts
+│   │   │   └── components/         # Button, Select, Pagination, SearchFilter,
+│   │   │       # MathText, Modal, Toast, MapQuiz, BirdShape,
+│   │   │       # layout/, mentors/, hpc/ subfolders
+│   │   └── routes/                # File-based pages (see table below)
 │   ├── static/fonts/, logos/
 │   ├── package.json
 │   ├── svelte.config.js
 │   └── tailwind.config.js
-├── docker-compose.yml
+├── docker-compose.yml             # Canonical Compose file (repo root)
 ├── docker/Dockerfile.api, Dockerfile.web
 ├── .env, .env.example
-└── scripts/, deploy.sh, deploy.mjs
+├── README.md
+└── scripts/                       # GIFT banks, seed SQL, generators/importers, deploy.sh
 ```
 
 ---
@@ -84,8 +84,8 @@ pragati/
 ```bash
 cd backend
 go build ./cmd/server          # Build binary
-go test ./...                  # Run all tests (16+ test functions)
-go vet ./...                   # Lint
+go test ./...                  # Run tests (auth, handlers, middleware, hpc, question_import)
+go vet ./...                   # Lint (also run in CI)
 ```
 
 ### Frontend (SvelteKit)
@@ -96,8 +96,8 @@ npm install
 npm run dev                    # Dev server (Vite, port 5173)
 npm run build                  # Production build → build/
 npm run check                  # svelte-check (TypeScript)
-npm run lint                   # Prettier
-npm run test                   # Vitest
+npm run lint                   # Prettier check
+npm test -- --run              # Vitest (single run; unit tests live in src/lib/utils)
 ```
 
 **Known svelte-check issues:**
@@ -240,28 +240,30 @@ Returns `{ data?: T; meta?: { pagination }; error?: { code; message } }`.
 
 | Route | Purpose |
 |-------|---------|
+| `/` | Redirect to `/login` or `/home` (students go to `/reports`) |
 | `/login` | 3-tab login (student/staff/admin) |
-| `/dashboard` | Student: quiz stats, report card. Staff: stats, charts |
-| `/classes`, `/subjects` | CRUD for admin |
-| `/students` | Full CRUD with search, pagination |
-| `/assessments` [+ `/create`] | Assessment list + creation |
-| `/marks` | Tabulator data grid for marks entry (paste, validate, batch save) |
-| `/questions` [+ `/create`, `/import`] | Question bank, create (MCQ/T-F/fill/short), GIFT/CSV import |
+| `/home` | Role dashboard: pending assessments, quick stats and shortcut tiles |
+| `/students` | Full CRUD with search, pagination, CSV import |
+| `/marks` | Tabulator grid for marks entry (paste, validate, batch save, Excel import) |
+| `/questions` [+ `/create`, `/import`] | Question bank; GIFT/CSV import |
 | `/quizzes` [+ `/create`, `/available`, `/[id]/edit`, `/take/[id]`, `/results/[attemptId]`] | Quiz lifecycle |
-| `/analytics` | 3 tabs: overview, class performance, marks progress |
-| `/reports` | Mark sheet, student report card (print), mentor-wise report |
-| `/settings` | Admin: users, years, classes, subjects, categories |
-| `/timetable` | Static display (class-wise + subject-wise views) |
-| `/hpc` [+ `/config`, `/assess`, `/entry/[student_id]`, `/lo-import`] | Holistic progress card (NEP 2020) |
+| `/reports` | Mark sheet (CCE register layout for classes 6–7), student report card, mentor report (print-ready) |
+| `/hpc` [+ `/config`, `/assess`, `/entry/[student_id]`, `/lo-import`] | Holistic Progress Card (NEP 2020) |
 | `/mentors` [+ `/roster`, `/dashboard`, `/attendance`, `/logs`] | Mentor-student management |
 | `/certificates` [+ `/print/[id]`] | Certificate events, signatories, print |
+| `/play` | Public quiz play (class/subject/topic, difficulty, leaderboard) |
+| `/birds` [+ `/[code]`] | Bird catalog with IUCN badges (students/parents) |
+| `/settings` | Admin: users, years, classes, subjects, categories |
+| `/timetable` | Static class-wise + subject-wise views |
+
+Removed/replaced pages: `/dashboard`, `/classes`, `/subjects`, `/assessments`, `/analytics` (assessment creation is folded into marks entry).
 
 ### Styling
 
 - **Tailwind CSS 3** utility-first (no component library like shadcn)
 - Custom CSS in `app.css` for fonts (Kannada: Noto Sans Kannada, code: JetBrains Mono)
 - Print styles: `@media print` with `report-print` / `cert-print` class scoping
-- Sidebar active state: longest-prefix-wins (prevents `/quizzes` + `/quizzes/available` both highlighting)
+- Sidebar active state: longest-prefix-wins against registered nav hrefs (child routes are in-page tabs, so the parent stays active)
 
 ### Sidebar Navigation
 
@@ -280,11 +282,16 @@ School → Academic Year → Class → Section → Student
               Teacher ↔ Subject ↔ Class (many-to-many)
 
 Assessment → Category (FA1-FA4, SA1-SA2) → Marks (per student)
+             └─ SA1/SA2 Oral (classes 6-7, migration 020)
 Question ↔ Quiz (many-to-many) → Attempt → Response
 
-Mentor(User) ↔ Student (assignment) → Attendance, Logs
+Mentor(User) ↔ Student (assignment) → Attendance, Logs (scoped by academic year)
 
 Certificate Event → Certificate (per student), Signatories
+
+Question bank → Play quiz → play_high_scores (leaderboard)
+              → Map quiz  → map_places (categories/maps)
+              → Team quiz → team_quizzes (public, custom team names)
 ```
 
 ### Seed Data
@@ -292,11 +299,12 @@ Certificate Event → Certificate (per student), Signatories
 - Admin: `admin@pragati.edu` / `pragati123` (auto-created)
 - 12 staff: pre-seeded via `seeds/staff.sql` (password: `pragati123`)
 - Assessment categories: FA1(10%), FA2(10%), FA3(10%), FA4(10%), SA1(20%), SA2(20%)
-- Default school ID: `00000000-0000-0000-0000-000000000001`
+- Default school ID: `00000000-0000-0000-0000-000000000001` (`DEFAULT_SCHOOL_ID`, fallback for public endpoints)
+- Large question banks: GIFT files and generated `*_seed.sql` in `scripts/` (Kannada, English, Hindi, Maths, Science, Social Science, Computer Awareness, ICT levels 1–3, Karnataka GK, freedom movement, map places); generation/fix helpers are untracked developer tools
 
-### CCE Grading (Classes 6-8)
+### CCE Grading
 
-FA: 4 tests × 30 raw → converted to 40. SA: 2 tests × 50 raw → converted to 60. Total = 100.
+Classes 6–8: FA 4 × 30 raw → 40; SA 2 × 50 raw → 60; total 100. Classes 9–10: FA 4 × 50 raw → 20 (first language 25); SA raw → 80 (first language 75, out of 125); total 100. First language is detected by subject code `KAN`.
 
 ### HPC Proficiency Scale
 
@@ -314,8 +322,8 @@ FA: 4 tests × 30 raw → converted to 40. SA: 2 tests × 50 raw → converted t
 | Assessment CRUD | ✓ | ✓ | ✓ | | |
 | Assessment Publish | ✓ | ✓ | | | |
 | Marks Entry | ✓ | ✓ | ✓ | | |
-| Question CRUD/Import | ✓ | ✓ | ✓ | | |
-| Quiz CRUD | ✓ | ✓ | ✓ | | |
+| Question CRUD/Import | ✓ | | | | |
+| Quiz CRUD/Publish | ✓ | | | | |
 | Quiz Attempt | ✓ | ✓ | ✓ | ✓ | ✓ |
 | HPC Config | ✓ | | | | |
 | HPC Entry/Assess | ✓ | ✓ | ✓ | | |
@@ -324,16 +332,18 @@ FA: 4 tests × 30 raw → converted to 40. SA: 2 tests × 50 raw → converted t
 | Certificate CRUD | ✓ | | | | |
 | Reports | ✓ | ✓ | ✓ | ✓ | ✓ |
 
+Notes: `/play/*` and `/api/v1/team-quizzes/*` are intentionally public (no auth middleware) and fall back to `DEFAULT_SCHOOL_ID`; most mentor, marks-grid, report and HPC read endpoints are available to any authenticated user. Frontend nav is filtered by role in `frontend/src/lib/utils/nav.ts`.
+
 ---
 
 ## Deployment
 
 ### Production Server
 
-App directory: `/opt/apps/pragati`. SSH access via Tailscale or direct.
+App directory: `/opt/apps/pragati`. SSH access via Tailscale or direct. Use the root `docker-compose.yml` (the old `docker/docker-compose.yml` duplicate was removed). `scripts/deploy.sh` automates the pull/build/seed/health-check sequence.
 
 ```bash
-# Build and deploy
+# Build and deploy (from /opt/apps/pragati)
 docker compose build api web
 docker compose up -d api web
 
@@ -375,7 +385,9 @@ No CD pipeline — deployment is manual via scripts or SSH.
 | `frontend/src/lib/api/client.svelte.ts` | API client |
 | `frontend/src/lib/stores/auth.svelte.ts` | Auth state |
 | `frontend/src/lib/types/index.ts` | TypeScript interfaces |
+| `frontend/src/lib/utils/nav.ts` | Role-filtered nav + active-state logic |
 | `frontend/src/lib/components/MathText.svelte` | KaTeX rendering |
+| `README.md` | User-facing setup/feature overview |
 | `frontend/src/routes/+layout.svelte` | Root layout (auth gate, sidebar) |
 | `docker-compose.yml` | Service orchestration |
 | `.env.example` | Environment variable template |
@@ -393,4 +405,8 @@ No CD pipeline — deployment is manual via scripts or SSH.
 7. **Copy button on HTTP** — clipboard API unavailable on plain HTTP; uses `execCommand('copy')` fallback
 8. **svelte-check has 1 pre-existing error** — Pagination.svelte:54 TS issue; all warnings are non-blocking
 9. **Git push may fail if GitHub unreachable** — use `git bundle` + plink stdin transfer as fallback
-10. **Sidebar active state** — uses longest-prefix-wins, not naive `startsWith`, to prevent parent/child nav items both highlighting
+10. **Sidebar active state** — uses longest-prefix-wins, not naive `startsWith`; currently all nav items are top-level (child routes are in-page tabs), so parent items stay active on child pages — the longer-href check is defensive
+11. **API base is hardcoded in `client.svelte.ts`** — `VITE_API_URL` is unused and was removed from Compose/Dockerfile; browser uses `http://{hostname}:9090`, SSR uses `http://api:9090`. Do not reintroduce the stale `http://api:5050` value.
+12. **Question and quiz CRUD are admin-only** in `routes.go`; `/play/*` and `/team-quizzes/*` are public by design with `DEFAULT_SCHOOL_ID` fallback.
+13. **`deploy.mjs` reads SSH credentials from the environment** — `DEPLOY_PASSWORD` is required; `DEPLOY_HOST` / `DEPLOY_USER` default to the current server. On Windows, `scripts/save-deploy-password.ps1` stores it DPAPI-encrypted at `~/.pragati/deploy.pwd` and `scripts/deploy.ps1` loads it before calling `deploy.mjs` (pass `--check` for a read-only SSH/server check). The old hard-coded password is still in git history, so rotate it and re-run the save script.
+14. **Frontend tests** live in `frontend/src/lib/utils/*.test.ts`; use `npm test -- --run` for a single non-interactive run (`node_modules` is already installed locally).

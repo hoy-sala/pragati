@@ -12,6 +12,6 @@ COPY --from=builder /server /server
 COPY --from=builder /app/migrations /migrations
 COPY --from=builder /app/templates /templates
 
-EXPOSE 5050
+EXPOSE 9090
 
 ENTRYPOINT ["/server"]
