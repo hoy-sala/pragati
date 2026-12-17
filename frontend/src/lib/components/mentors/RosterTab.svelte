@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { api } from '$lib/api/client.svelte';
+	import { api } from '#lib/api/client.svelte';
 	import { Phone, MapPin, AlertTriangle } from 'lucide-svelte';
-	import EmptyState from '$lib/components/EmptyState.svelte';
+	import EmptyState from '#lib/components/EmptyState.svelte';
 	import { Users } from 'lucide-svelte';
 
 	let { year }: { year: string } = $props();

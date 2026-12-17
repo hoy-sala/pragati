@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { api } from "$lib/api/client.svelte";
+  import { api } from "#lib/api/client.svelte";
   import {
     Check,
     X,
@@ -7,9 +7,9 @@
     Phone,
     LoaderCircle,
   } from "lucide-svelte";
-  import EmptyState from "$lib/components/EmptyState.svelte";
+  import EmptyState from "#lib/components/EmptyState.svelte";
   import { Users } from "lucide-svelte";
-  import { toast } from "$lib/stores/toast.svelte";
+  import { toast } from "#lib/stores/toast.svelte";
 
   let { year }: { year: string } = $props();
 

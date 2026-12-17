@@ -1,21 +1,21 @@
 <script lang="ts">
-  import { api, apiUrl, apiUpload } from "$lib/api/client.svelte";
+  import { api, apiUrl, apiUpload } from "#lib/api/client.svelte";
   import type {
     CertificateEvent,
     CertificateParticipant,
     CertificateSignatory,
     Student,
-  } from "$lib/types";
+  } from "#lib/types";
   import { onMount } from "svelte";
   import { goto } from "$app/navigation";
   import { Trash2, Plus } from "lucide-svelte";
-  import Button from "$lib/components/Button.svelte";
-  import Modal from "$lib/components/Modal.svelte";
-  import PageHeader from "$lib/components/PageHeader.svelte";
-  import EmptyState from "$lib/components/EmptyState.svelte";
-  import Select from "$lib/components/Select.svelte";
-  import SearchFilter from "$lib/components/SearchFilter.svelte";
-  import { toast } from "$lib/stores/toast.svelte";
+  import Button from "#lib/components/Button.svelte";
+  import Modal from "#lib/components/Modal.svelte";
+  import PageHeader from "#lib/components/PageHeader.svelte";
+  import EmptyState from "#lib/components/EmptyState.svelte";
+  import Select from "#lib/components/Select.svelte";
+  import SearchFilter from "#lib/components/SearchFilter.svelte";
+  import { toast } from "#lib/stores/toast.svelte";
 
   const CATEGORIES = [
     { id: "sports", name: "Sports" },

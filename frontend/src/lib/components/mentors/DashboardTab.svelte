@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { api } from "$lib/api/client.svelte";
+  import { api } from "#lib/api/client.svelte";
   import {
     AlertTriangle,
     Users,
@@ -7,10 +7,10 @@
     Phone,
     CheckCircle,
   } from "lucide-svelte";
-  import Button from "$lib/components/Button.svelte";
-  import Modal from "$lib/components/Modal.svelte";
-  import EmptyState from "$lib/components/EmptyState.svelte";
-  import { toast } from "$lib/stores/toast.svelte";
+  import Button from "#lib/components/Button.svelte";
+  import Modal from "#lib/components/Modal.svelte";
+  import EmptyState from "#lib/components/EmptyState.svelte";
+  import { toast } from "#lib/stores/toast.svelte";
 
   let { year, canReview }: { year: string; canReview: boolean } = $props();
 

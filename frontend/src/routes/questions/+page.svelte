@@ -1,17 +1,17 @@
 <script lang="ts">
-	import { api } from '$lib/api/client.svelte';
-	import type { Question, Subject } from '$lib/types';
-	import { typeColors, typeLabels } from '$lib/utils/questionUtils';
+	import { api } from '#lib/api/client.svelte';
+	import type { Question, Subject } from '#lib/types';
+	import { typeColors, typeLabels } from '#lib/utils/questionUtils';
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
 	import { Upload, Plus, HelpCircle } from 'lucide-svelte';
-	import Button from '$lib/components/Button.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import EmptyState from '$lib/components/EmptyState.svelte';
-	import Select from '$lib/components/Select.svelte';
-	import SearchFilter from '$lib/components/SearchFilter.svelte';
-	import Pagination from '$lib/components/Pagination.svelte';
-	import MathText from '$lib/components/MathText.svelte';
+	import Button from '#lib/components/Button.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
+	import EmptyState from '#lib/components/EmptyState.svelte';
+	import Select from '#lib/components/Select.svelte';
+	import SearchFilter from '#lib/components/SearchFilter.svelte';
+	import Pagination from '#lib/components/Pagination.svelte';
+	import MathText from '#lib/components/MathText.svelte';
 
 	let allQuestions = $state<Question[]>([]);
 	let subjects = $state<Subject[]>([]);

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import type { Student, User } from '$lib/types';
-import { effectiveRole, hasRole } from '$lib/utils/roles';
-import { typeColors, typeLabels } from '$lib/utils/questionUtils';
+import type { Student, User } from '#lib/types';
+import { effectiveRole, hasRole } from '#lib/utils/roles';
+import { typeColors, typeLabels } from '#lib/utils/questionUtils';
 import {
 	NAV_SECTIONS,
 	allHrefs,
@@ -11,7 +11,7 @@ import {
 	userDisplayName,
 	userInitials,
 	visibleSections
-} from '$lib/utils/nav';
+} from '#lib/utils/nav';
 
 function staff(role: string): User {
 	return {

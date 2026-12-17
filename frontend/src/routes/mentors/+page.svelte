@@ -1,21 +1,21 @@
 <script lang="ts">
-  import { api } from "$lib/api/client.svelte";
+  import { api } from "#lib/api/client.svelte";
   import { onMount } from "svelte";
-  import { page } from "$app/stores";
+  import { page } from "$app/state";
   import { goto } from "$app/navigation";
   import { Users } from "lucide-svelte";
-  import PageHeader from "$lib/components/PageHeader.svelte";
-  import PageTabs from "$lib/components/PageTabs.svelte";
-  import Select from "$lib/components/Select.svelte";
-  import { MENTOR_TABS } from "$lib/utils/tabs";
-  import { getAuthState } from "$lib/stores/auth.svelte";
-  import { effectiveRole, hasRole } from "$lib/utils/roles";
-  import type { AcademicYear } from "$lib/types";
-  import AssignTab from "$lib/components/mentors/AssignTab.svelte";
-  import RosterTab from "$lib/components/mentors/RosterTab.svelte";
-  import AttendanceTab from "$lib/components/mentors/AttendanceTab.svelte";
-  import LogsTab from "$lib/components/mentors/LogsTab.svelte";
-  import DashboardTab from "$lib/components/mentors/DashboardTab.svelte";
+  import PageHeader from "#lib/components/PageHeader.svelte";
+  import PageTabs from "#lib/components/PageTabs.svelte";
+  import Select from "#lib/components/Select.svelte";
+  import { MENTOR_TABS } from "#lib/utils/tabs";
+  import { getAuthState } from "#lib/stores/auth.svelte";
+  import { effectiveRole, hasRole } from "#lib/utils/roles";
+  import type { AcademicYear } from "#lib/types";
+  import AssignTab from "#lib/components/mentors/AssignTab.svelte";
+  import RosterTab from "#lib/components/mentors/RosterTab.svelte";
+  import AttendanceTab from "#lib/components/mentors/AttendanceTab.svelte";
+  import LogsTab from "#lib/components/mentors/LogsTab.svelte";
+  import DashboardTab from "#lib/components/mentors/DashboardTab.svelte";
 
   const auth = getAuthState();
   let role = $derived(effectiveRole(auth.currentUser));
@@ -23,7 +23,7 @@
   let canReview = $derived(hasRole(auth.currentUser, "admin", "principal"));
 
   const VALID_TABS = ["assignments", "roster", "attendance", "logs", "dashboard"];
-  let tabParam = $derived($page.url.searchParams.get("tab") ?? "");
+  let tabParam = $derived(page.url.searchParams.get("tab") ?? "");
   let tab = $derived(VALID_TABS.includes(tabParam) ? tabParam : "assignments");
   // Don't downgrade the dashboard tab before auth finishes loading.
   let activeTab = $derived(
@@ -38,7 +38,7 @@
   let selectedYear = $state("");
 
   onMount(async () => {
-    if (!$page.url.searchParams.get("tab")) {
+    if (!page.url.searchParams.get("tab")) {
       goto("/mentors?tab=assignments", { replaceState: true });
     }
     const yr = await api<AcademicYear[]>("GET", "/academic-years");

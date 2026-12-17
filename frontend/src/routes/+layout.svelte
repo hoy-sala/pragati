@@ -2,15 +2,15 @@
   import "../app.css";
   import "katex/dist/katex.min.css";
   import { onMount } from "svelte";
-  import { initAuth, getAuthState } from "$lib/stores/auth.svelte";
-  import { effectiveRole } from "$lib/utils/roles";
+  import { initAuth, getAuthState } from "#lib/stores/auth.svelte";
+  import { effectiveRole } from "#lib/utils/roles";
   import { goto } from "$app/navigation";
-  import { page } from "$app/stores";
-  import Sidebar from "$lib/components/layout/Sidebar.svelte";
-  import MobileTopBar from "$lib/components/layout/MobileTopBar.svelte";
-  import BottomNav from "$lib/components/layout/BottomNav.svelte";
-  import NavSheet from "$lib/components/layout/NavSheet.svelte";
-  import Toast from "$lib/components/Toast.svelte";
+  import { page } from "$app/state";
+  import Sidebar from "#lib/components/layout/Sidebar.svelte";
+  import MobileTopBar from "#lib/components/layout/MobileTopBar.svelte";
+  import BottomNav from "#lib/components/layout/BottomNav.svelte";
+  import NavSheet from "#lib/components/layout/NavSheet.svelte";
+  import Toast from "#lib/components/Toast.svelte";
   import { LoaderCircle } from "lucide-svelte";
 
   let { children } = $props();
@@ -33,7 +33,7 @@
     );
   }
 
-  let fullscreen = $derived(isFullscreenRoute($page.url.pathname));
+  let fullscreen = $derived(isFullscreenRoute(page.url.pathname));
 
   onMount(() => {
     initAuth();
@@ -41,7 +41,7 @@
 
   $effect(() => {
     if (!auth.isLoading && !auth.isAuthenticated) {
-      const path = $page.url.pathname;
+      const path = page.url.pathname;
       if (!isPublicRoute(path) && path !== "/") {
         goto("/login");
       }
@@ -49,7 +49,7 @@
     if (
       !auth.isLoading &&
       auth.isAuthenticated &&
-      $page.url.pathname === "/login"
+      page.url.pathname === "/login"
     ) {
       goto(
         effectiveRole(auth.currentUser) === "student" ? "/reports" : "/home",

@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { api } from "$lib/api/client.svelte";
-  import type { Class } from "$lib/types";
+  import { api } from "#lib/api/client.svelte";
+  import type { Class } from "#lib/types";
   import { onMount, untrack } from "svelte";
-  import Select from "$lib/components/Select.svelte";
-  import Button from "$lib/components/Button.svelte";
-  import EmptyState from "$lib/components/EmptyState.svelte";
+  import Select from "#lib/components/Select.svelte";
+  import Button from "#lib/components/Button.svelte";
+  import EmptyState from "#lib/components/EmptyState.svelte";
 
   let {
     cls = $bindable(""),

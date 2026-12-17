@@ -1,7 +1,7 @@
 <script lang="ts">
-	import { getAuthState } from '$lib/stores/auth.svelte';
+	import { getAuthState } from '#lib/stores/auth.svelte';
 	import { GraduationCap } from 'lucide-svelte';
-	import { userDisplayName, userInitials, effectiveRole, roleTitle } from '$lib/utils/nav';
+	import { userDisplayName, userInitials, effectiveRole, roleTitle } from '#lib/utils/nav';
 
 	let { onmenu }: { onmenu: () => void } = $props();
 

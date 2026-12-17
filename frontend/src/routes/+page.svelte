@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { getAuthState } from '$lib/stores/auth.svelte';
-	import { effectiveRole } from '$lib/utils/roles';
+	import { getAuthState } from '#lib/stores/auth.svelte';
+	import { effectiveRole } from '#lib/utils/roles';
 	import { goto } from '$app/navigation';
 
 	const auth = getAuthState();

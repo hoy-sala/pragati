@@ -1,10 +1,10 @@
 <script lang="ts">
-  import { api } from "$lib/api/client.svelte";
-  import type { Question, Subject } from "$lib/types";
+  import { api } from "#lib/api/client.svelte";
+  import type { Question, Subject } from "#lib/types";
   import { goto } from "$app/navigation";
   import { onMount } from "svelte";
-  import Select from "$lib/components/Select.svelte";
-  import { toast } from "$lib/stores/toast.svelte";
+  import Select from "#lib/components/Select.svelte";
+  import { toast } from "#lib/stores/toast.svelte";
 
   let subjects = $state<Subject[]>([]);
   let questions = $state<Question[]>([]);

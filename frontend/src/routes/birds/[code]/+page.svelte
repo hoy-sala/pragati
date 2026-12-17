@@ -1,16 +1,16 @@
 <script lang="ts">
-  import { page } from "$app/stores";
-  import { KA_BIRDS } from "$lib/data/kaBirds";
-  import { KA_PHOTOS } from "$lib/data/kaPhotos";
-  import { KA_KANNADA } from "$lib/data/kaKannada";
-  import { KA_DETAILS } from "$lib/data/kaDetails";
-  import { KA_COLORS, KA_SWATCHES } from "$lib/data/kaColors";
-  import BirdShape from "$lib/components/BirdShape.svelte";
-  import EmptyState from "$lib/components/EmptyState.svelte";
-  import IucnBadge from "$lib/components/IucnBadge.svelte";
+  import { page } from "$app/state";
+  import { KA_BIRDS } from "#lib/data/kaBirds";
+  import { KA_PHOTOS } from "#lib/data/kaPhotos";
+  import { KA_KANNADA } from "#lib/data/kaKannada";
+  import { KA_DETAILS } from "#lib/data/kaDetails";
+  import { KA_COLORS, KA_SWATCHES } from "#lib/data/kaColors";
+  import BirdShape from "#lib/components/BirdShape.svelte";
+  import EmptyState from "#lib/components/EmptyState.svelte";
+  import IucnBadge from "#lib/components/IucnBadge.svelte";
   import { Bird, ExternalLink, ArrowLeft } from "lucide-svelte";
 
-  const code = $page.params.code;
+  const code = page.params.code;
   const bird = KA_BIRDS.find((b) => b.code === code);
   const detail = (bird && KA_DETAILS[bird.code]) || null;
   const similar = bird

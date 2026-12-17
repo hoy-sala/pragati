@@ -1,14 +1,14 @@
 <script lang="ts">
-  import { KA_BIRDS, KA_FAMILIES, KA_REGION, type BirdShapeKind } from "$lib/data/kaBirds";
-  import { KA_PHOTOS, KA_PHOTO_COUNT } from "$lib/data/kaPhotos";
-  import { KA_KANNADA } from "$lib/data/kaKannada";
-  import { KA_COLORS, KA_SWATCHES } from "$lib/data/kaColors";
-  import { KA_DETAILS } from "$lib/data/kaDetails";
-  import BirdShape from "$lib/components/BirdShape.svelte";
-  import Select from "$lib/components/Select.svelte";
-  import SearchFilter from "$lib/components/SearchFilter.svelte";
-  import EmptyState from "$lib/components/EmptyState.svelte";
-  import Pagination from "$lib/components/Pagination.svelte";
+  import { KA_BIRDS, KA_FAMILIES, KA_REGION, type BirdShapeKind } from "#lib/data/kaBirds";
+  import { KA_PHOTOS, KA_PHOTO_COUNT } from "#lib/data/kaPhotos";
+  import { KA_KANNADA } from "#lib/data/kaKannada";
+  import { KA_COLORS, KA_SWATCHES } from "#lib/data/kaColors";
+  import { KA_DETAILS } from "#lib/data/kaDetails";
+  import BirdShape from "#lib/components/BirdShape.svelte";
+  import Select from "#lib/components/Select.svelte";
+  import SearchFilter from "#lib/components/SearchFilter.svelte";
+  import EmptyState from "#lib/components/EmptyState.svelte";
+  import Pagination from "#lib/components/Pagination.svelte";
   import { Bird, Layers, Camera, SlidersHorizontal, X } from "lucide-svelte";
 
   const KA_PAGE_SIZE = 40;

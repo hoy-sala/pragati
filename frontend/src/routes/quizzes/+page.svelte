@@ -1,16 +1,16 @@
 <script lang="ts">
-  import { api } from "$lib/api/client.svelte";
-  import type { QuizListItem } from "$lib/types";
+  import { api } from "#lib/api/client.svelte";
+  import type { QuizListItem } from "#lib/types";
   import { onMount } from "svelte";
   import { goto } from "$app/navigation";
   import { Plus, ClipboardList } from "lucide-svelte";
-  import Button from "$lib/components/Button.svelte";
-  import PageHeader from "$lib/components/PageHeader.svelte";
-  import EmptyState from "$lib/components/EmptyState.svelte";
-  import Select from "$lib/components/Select.svelte";
-  import SearchFilter from "$lib/components/SearchFilter.svelte";
-  import Pagination from "$lib/components/Pagination.svelte";
-  import { toast } from "$lib/stores/toast.svelte";
+  import Button from "#lib/components/Button.svelte";
+  import PageHeader from "#lib/components/PageHeader.svelte";
+  import EmptyState from "#lib/components/EmptyState.svelte";
+  import Select from "#lib/components/Select.svelte";
+  import SearchFilter from "#lib/components/SearchFilter.svelte";
+  import Pagination from "#lib/components/Pagination.svelte";
+  import { toast } from "#lib/stores/toast.svelte";
 
   let allQuizzes = $state<QuizListItem[]>([]);
   let loading = $state(true);

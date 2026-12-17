@@ -1,7 +1,7 @@
 <script lang="ts">
-  import { api } from "$lib/api/client.svelte";
-  import { getAuthState } from "$lib/stores/auth.svelte";
-  import { effectiveRole } from "$lib/utils/roles";
+  import { api } from "#lib/api/client.svelte";
+  import { getAuthState } from "#lib/stores/auth.svelte";
+  import { effectiveRole } from "#lib/utils/roles";
   import { goto } from "$app/navigation";
   import { onMount } from "svelte";
   import {
@@ -16,9 +16,9 @@
     Award,
     Settings,
   } from "lucide-svelte";
-  import PageHeader from "$lib/components/PageHeader.svelte";
-  import EmptyState from "$lib/components/EmptyState.svelte";
-  import type { User } from "$lib/types";
+  import PageHeader from "#lib/components/PageHeader.svelte";
+  import EmptyState from "#lib/components/EmptyState.svelte";
+  import type { User } from "#lib/types";
 
   const auth = getAuthState();
   let role = $derived(effectiveRole(auth.currentUser));

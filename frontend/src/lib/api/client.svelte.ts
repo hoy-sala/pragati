@@ -1,4 +1,4 @@
-import type { APIResponse } from '$lib/types';
+import type { APIResponse } from '#lib/types';
 
 const API_PORT = '9090';
 const SSR_API_URL = 'http://api:9090';

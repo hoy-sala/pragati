@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { api } from '$lib/api/client.svelte';
-	import { getAuthState } from '$lib/stores/auth.svelte';
-	import { effectiveRole } from '$lib/utils/roles';
+	import { api } from '#lib/api/client.svelte';
+	import { getAuthState } from '#lib/stores/auth.svelte';
+	import { effectiveRole } from '#lib/utils/roles';
 	import { Save, X, BookOpen, Users, ClipboardCheck, Table } from 'lucide-svelte';
-	import Button from '$lib/components/Button.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import Select from '$lib/components/Select.svelte';
-	import type { Assessment, Class, Subject, MarkGridRow, MarkInput } from '$lib/types';
+	import Button from '#lib/components/Button.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
+	import Select from '#lib/components/Select.svelte';
+	import type { Assessment, Class, Subject, MarkGridRow, MarkInput } from '#lib/types';
 	import { onMount } from 'svelte';
 	import { TabulatorFull as Tabulator } from 'tabulator-tables';
 	import 'tabulator-tables/dist/css/tabulator.min.css';
-	import { toast } from '$lib/stores/toast.svelte';
+	import { toast } from '#lib/stores/toast.svelte';
 
 	let classes = $state<Class[]>([]);
 	let subjects = $state<Subject[]>([]);

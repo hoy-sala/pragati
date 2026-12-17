@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { api } from "$lib/api/client.svelte";
+  import { api } from "#lib/api/client.svelte";
   import { onMount } from "svelte";
   import {
     Settings,
@@ -14,20 +14,20 @@
     Power,
     RotateCw,
   } from "lucide-svelte";
-  import Button from "$lib/components/Button.svelte";
-  import PageHeader from "$lib/components/PageHeader.svelte";
-  import EmptyState from "$lib/components/EmptyState.svelte";
-  import Modal from "$lib/components/Modal.svelte";
-  import Select from "$lib/components/Select.svelte";
-  import { getAuthState } from "$lib/stores/auth.svelte";
-  import { hasRole } from "$lib/utils/roles";
-  import { toast } from "$lib/stores/toast.svelte";
+  import Button from "#lib/components/Button.svelte";
+  import PageHeader from "#lib/components/PageHeader.svelte";
+  import EmptyState from "#lib/components/EmptyState.svelte";
+  import Modal from "#lib/components/Modal.svelte";
+  import Select from "#lib/components/Select.svelte";
+  import { getAuthState } from "#lib/stores/auth.svelte";
+  import { hasRole } from "#lib/utils/roles";
+  import { toast } from "#lib/stores/toast.svelte";
   import type {
     AcademicYear,
     Class,
     Subject,
     AssessmentCategory,
-  } from "$lib/types";
+  } from "#lib/types";
 
   type Tab = "users" | "years" | "classes" | "subjects" | "categories";
   let activeTab = $state<Tab>("users");

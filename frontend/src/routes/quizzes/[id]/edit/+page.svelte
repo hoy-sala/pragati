@@ -1,14 +1,14 @@
 <script lang="ts">
-  import { api } from "$lib/api/client.svelte";
-  import type { QuizAssignment, Question, Subject } from "$lib/types";
-  import { page } from "$app/stores";
+  import { api } from "#lib/api/client.svelte";
+  import type { QuizAssignment, Question, Subject } from "#lib/types";
+  import { page } from "$app/state";
   import { goto } from "$app/navigation";
   import { onMount } from "svelte";
-  import Select from "$lib/components/Select.svelte";
-  import MathText from "$lib/components/MathText.svelte";
-  import { toast } from "$lib/stores/toast.svelte";
+  import Select from "#lib/components/Select.svelte";
+  import MathText from "#lib/components/MathText.svelte";
+  import { toast } from "#lib/stores/toast.svelte";
 
-  const quizId = $page.params.id;
+  const quizId = page.params.id;
 
   let subjects = $state<Subject[]>([]);
   let questions = $state<Question[]>([]);

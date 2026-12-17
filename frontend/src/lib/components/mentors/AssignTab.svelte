@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { api } from "$lib/api/client.svelte";
+  import { api } from "#lib/api/client.svelte";
   import { onMount } from "svelte";
   import {
     Users,
@@ -9,12 +9,12 @@
     GraduationCap,
     AlertCircle,
   } from "lucide-svelte";
-  import Button from "$lib/components/Button.svelte";
-  import Select from "$lib/components/Select.svelte";
-  import SearchFilter from "$lib/components/SearchFilter.svelte";
-  import EmptyState from "$lib/components/EmptyState.svelte";
-  import { toast } from "$lib/stores/toast.svelte";
-  import type { Class } from "$lib/types";
+  import Button from "#lib/components/Button.svelte";
+  import Select from "#lib/components/Select.svelte";
+  import SearchFilter from "#lib/components/SearchFilter.svelte";
+  import EmptyState from "#lib/components/EmptyState.svelte";
+  import { toast } from "#lib/stores/toast.svelte";
+  import type { Class } from "#lib/types";
 
   let { year, isAdmin }: { year: string; isAdmin: boolean } = $props();
 

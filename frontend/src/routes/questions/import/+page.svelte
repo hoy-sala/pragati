@@ -1,9 +1,9 @@
 <script lang="ts">
-	import { api, apiUrl } from '$lib/api/client.svelte';
-	import type { Subject } from '$lib/types';
+	import { api, apiUrl } from '#lib/api/client.svelte';
+	import type { Subject } from '#lib/types';
 	import { onMount } from 'svelte';
 	import { goto } from '$app/navigation';
-	import Select from '$lib/components/Select.svelte';
+	import Select from '#lib/components/Select.svelte';
 
 	let subjects = $state<Subject[]>([]);
 	let subjectId = $state('');

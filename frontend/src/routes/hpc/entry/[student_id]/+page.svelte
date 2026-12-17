@@ -1,23 +1,23 @@
 <script lang="ts">
-  import { api } from "$lib/api/client.svelte";
-  import type { Subject } from "$lib/types";
-  import { page } from "$app/stores";
+  import { api } from "#lib/api/client.svelte";
+  import type { Subject } from "#lib/types";
+  import { page } from "$app/state";
   import { onMount } from "svelte";
-  import Select from "$lib/components/Select.svelte";
-  import Button from "$lib/components/Button.svelte";
-  import PageHeader from "$lib/components/PageHeader.svelte";
-  import PageTabs from "$lib/components/PageTabs.svelte";
-  import { HPC_TABS } from "$lib/utils/tabs";
-  import { getAuthState } from "$lib/stores/auth.svelte";
-  import { effectiveRole } from "$lib/utils/roles";
-  import { toast } from "$lib/stores/toast.svelte";
+  import Select from "#lib/components/Select.svelte";
+  import Button from "#lib/components/Button.svelte";
+  import PageHeader from "#lib/components/PageHeader.svelte";
+  import PageTabs from "#lib/components/PageTabs.svelte";
+  import { HPC_TABS } from "#lib/utils/tabs";
+  import { getAuthState } from "#lib/stores/auth.svelte";
+  import { effectiveRole } from "#lib/utils/roles";
+  import { toast } from "#lib/stores/toast.svelte";
 
   const auth = getAuthState();
   let role = $derived(effectiveRole(auth.currentUser));
 
-  const studentId = $page.params.student_id;
-  const term = $page.url.searchParams.get("term") || "Term 1";
-  const year = $page.url.searchParams.get("year") || "";
+  const studentId = page.params.student_id;
+  const term = page.url.searchParams.get("term") || "Term 1";
+  const year = page.url.searchParams.get("year") || "";
   let studentName = $state("");
 
   let subjects = $state<Subject[]>([]);

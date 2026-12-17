@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { api } from '$lib/api/client.svelte';
+	import { api } from '#lib/api/client.svelte';
 	import { goto } from '$app/navigation';
 	import { Search, User, X } from 'lucide-svelte';
 	import { onMount } from 'svelte';

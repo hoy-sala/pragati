@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { staffLogin, studentLogin } from '$lib/stores/auth.svelte';
+	import { staffLogin, studentLogin } from '#lib/stores/auth.svelte';
 	import { goto } from '$app/navigation';
 	import { Key, Hash, Calendar, Shield, ArrowLeft, Gamepad2, CalendarDays, LogIn, Building2, Users, GraduationCap, Info, Bird } from 'lucide-svelte';
 

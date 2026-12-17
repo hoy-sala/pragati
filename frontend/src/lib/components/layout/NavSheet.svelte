@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { getAuthState, logout } from '$lib/stores/auth.svelte';
-	import { page } from '$app/stores';
+	import { getAuthState, logout } from '#lib/stores/auth.svelte';
+	import { page } from '$app/state';
 	import { X, LogOut, GraduationCap } from 'lucide-svelte';
 	import {
 		visibleSections, isNavActive, allHrefs,
 		userDisplayName, userInitials, roleTitle, effectiveRole
-	} from '$lib/utils/nav';
+	} from '#lib/utils/nav';
 
 	let { open = $bindable(false) }: { open?: boolean } = $props();
 
@@ -15,7 +15,7 @@
 	let hrefs = $derived(allHrefs());
 
 	function isActive(href: string): boolean {
-		return isNavActive(href, $page.url.pathname, $page.url.search, hrefs);
+		return isNavActive(href, page.url.pathname, page.url.search, hrefs);
 	}
 
 	function close() {
@@ -25,7 +25,7 @@
 	let lastUrl = $state('');
 	$effect(() => {
 		// Close the sheet whenever navigation happens (backstop; links close it directly).
-		const url = $page.url.pathname + $page.url.search;
+		const url = page.url.pathname + page.url.search;
 		if (lastUrl !== '' && url !== lastUrl) open = false;
 		lastUrl = url;
 	});

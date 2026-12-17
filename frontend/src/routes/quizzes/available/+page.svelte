@@ -1,6 +1,6 @@
 <script lang="ts">
-	import { api } from '$lib/api/client.svelte';
-	import type { AvailableQuizItem } from '$lib/types';
+	import { api } from '#lib/api/client.svelte';
+	import type { AvailableQuizItem } from '#lib/types';
 	import { onMount } from 'svelte';
 
 	let quizzes = $state<AvailableQuizItem[]>([]);

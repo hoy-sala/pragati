@@ -16,7 +16,7 @@
 		children?: import('svelte').Snippet;
 		variant?: 'primary' | 'secondary' | 'danger' | 'ghost';
 		size?: 'sm' | 'md' | 'lg';
-		icon?: import('svelte').ComponentType;
+		icon?: import('svelte').Component<any>;
 		disabled?: boolean;
 		loading?: boolean;
 		type?: 'button' | 'submit' | 'reset';

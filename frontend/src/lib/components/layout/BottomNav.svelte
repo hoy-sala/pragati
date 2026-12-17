@@ -1,8 +1,8 @@
 <script lang="ts">
-	import { getAuthState } from '$lib/stores/auth.svelte';
-	import { page } from '$app/stores';
+	import { getAuthState } from '#lib/stores/auth.svelte';
+	import { page } from '$app/state';
 	import { LayoutGrid } from 'lucide-svelte';
-	import { bottomTabs, isNavActive, allHrefs, effectiveRole } from '$lib/utils/nav';
+	import { bottomTabs, isNavActive, allHrefs, effectiveRole } from '#lib/utils/nav';
 
 	let { onmore }: { onmore: () => void } = $props();
 
@@ -12,7 +12,7 @@
 	let hrefs = $derived(allHrefs());
 
 	function isActive(href: string): boolean {
-		return isNavActive(href, $page.url.pathname, $page.url.search, hrefs);
+		return isNavActive(href, page.url.pathname, page.url.search, hrefs);
 	}
 </script>
 

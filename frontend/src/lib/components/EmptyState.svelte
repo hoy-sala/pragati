@@ -1,5 +1,5 @@
 <script lang="ts">
-	import type { Snippet, ComponentType } from 'svelte';
+	import type { Snippet, Component } from 'svelte';
 
 	let {
 		icon,
@@ -7,7 +7,7 @@
 		hint = '',
 		action
 	}: {
-		icon?: ComponentType;
+		icon?: Component<any>;
 		title: string;
 		hint?: string;
 		action?: Snippet;

@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { api, apiUpload } from "$lib/api/client.svelte";
+  import { api, apiUpload } from "#lib/api/client.svelte";
   import {
     Plus,
     Pencil,
@@ -17,16 +17,16 @@
     Upload,
     X,
   } from "lucide-svelte";
-  import Button from "$lib/components/Button.svelte";
-  import PageHeader from "$lib/components/PageHeader.svelte";
-  import EmptyState from "$lib/components/EmptyState.svelte";
-  import Select from "$lib/components/Select.svelte";
-  import SearchFilter from "$lib/components/SearchFilter.svelte";
-  import Pagination from "$lib/components/Pagination.svelte";
-  import type { Student, Class, AcademicYear, ImportResult } from "$lib/types";
-  import { toast } from "$lib/stores/toast.svelte";
-  import { getAuthState } from "$lib/stores/auth.svelte";
-  import { hasRole } from "$lib/utils/roles";
+  import Button from "#lib/components/Button.svelte";
+  import PageHeader from "#lib/components/PageHeader.svelte";
+  import EmptyState from "#lib/components/EmptyState.svelte";
+  import Select from "#lib/components/Select.svelte";
+  import SearchFilter from "#lib/components/SearchFilter.svelte";
+  import Pagination from "#lib/components/Pagination.svelte";
+  import type { Student, Class, AcademicYear, ImportResult } from "#lib/types";
+  import { toast } from "#lib/stores/toast.svelte";
+  import { getAuthState } from "#lib/stores/auth.svelte";
+  import { hasRole } from "#lib/utils/roles";
   import { onMount } from "svelte";
 
   const auth = getAuthState();

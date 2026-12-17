@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { apiUrl } from '$lib/api/client.svelte';
+	import { apiUrl } from '#lib/api/client.svelte';
 	import { goto } from '$app/navigation';
 	import { Building2, GraduationCap, BookOpen, Layers, Sparkles, Hash, Zap, Check, Globe, Newspaper, Clock, Atom, Users, Trophy, Cpu, Map } from 'lucide-svelte';
-	import type { PlayClass, PlaySubject, PlayTopic, PlayQuestion } from '$lib/types';
+	import type { PlayClass, PlaySubject, PlayTopic, PlayQuestion } from '#lib/types';
 	import { onMount } from 'svelte';
-	import { ELEMENTS, CATEGORY_LABELS, elementClass, elementPeriod, PERIODIC_DIFFICULTIES } from '$lib/data/elements';
-	import MathText from '$lib/components/MathText.svelte';
-	import MapQuiz from '$lib/components/MapQuiz.svelte';
+	import { ELEMENTS, CATEGORY_LABELS, elementClass, elementPeriod, PERIODIC_DIFFICULTIES } from '#lib/data/elements';
+	import MathText from '#lib/components/MathText.svelte';
+	import MapQuiz from '#lib/components/MapQuiz.svelte';
 
 	type Phase = 'welcome' | 'mode' | 'classes' | 'subjects' | 'topics' | 'tables' | 'tables-ready' | 'gk' | 'coming-soon' | 'periodic' | 'periodic-ready' | 'quiz' | 'results' | 'team-create' | 'team-created' | 'team-list' | 'team-play' | 'maphub' | 'mapplay' | 'mapresults';
 	type GenQ = PlayQuestion & { uid: number; isRepeat?: boolean };

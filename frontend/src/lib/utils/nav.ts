@@ -1,16 +1,16 @@
-import type { ComponentType } from 'svelte';
+import type { Component } from 'svelte';
 import {
 	GraduationCap, CalendarDays, House,
 	ClipboardList, Table, FileSpreadsheet,
 	FileText, Settings, Heart, HelpCircle, User, Award, Bird
 } from 'lucide-svelte';
-import type { User as UserType, Student } from '$lib/types';
-import { effectiveRole } from '$lib/utils/roles';
+import type { User as UserType, Student } from '#lib/types';
+import { effectiveRole } from '#lib/utils/roles';
 
 export type NavItem = {
 	href: string;
 	label: string;
-	icon: ComponentType;
+	icon: Component<any>;
 	roles: string[];
 };
 

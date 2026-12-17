@@ -1,23 +1,23 @@
 <script lang="ts">
-  import { page } from "$app/stores";
+  import { page } from "$app/state";
   import { goto } from "$app/navigation";
   import { onMount } from "svelte";
-  import PageHeader from "$lib/components/PageHeader.svelte";
-  import PageTabs from "$lib/components/PageTabs.svelte";
-  import { HPC_TABS } from "$lib/utils/tabs";
-  import { getAuthState } from "$lib/stores/auth.svelte";
-  import { effectiveRole, hasRole } from "$lib/utils/roles";
-  import GridTab from "$lib/components/hpc/GridTab.svelte";
-  import AssessTab from "$lib/components/hpc/AssessTab.svelte";
-  import ConfigTab from "$lib/components/hpc/ConfigTab.svelte";
-  import ImportTab from "$lib/components/hpc/ImportTab.svelte";
+  import PageHeader from "#lib/components/PageHeader.svelte";
+  import PageTabs from "#lib/components/PageTabs.svelte";
+  import { HPC_TABS } from "#lib/utils/tabs";
+  import { getAuthState } from "#lib/stores/auth.svelte";
+  import { effectiveRole, hasRole } from "#lib/utils/roles";
+  import GridTab from "#lib/components/hpc/GridTab.svelte";
+  import AssessTab from "#lib/components/hpc/AssessTab.svelte";
+  import ConfigTab from "#lib/components/hpc/ConfigTab.svelte";
+  import ImportTab from "#lib/components/hpc/ImportTab.svelte";
 
   const auth = getAuthState();
   let role = $derived(effectiveRole(auth.currentUser));
   let isAdmin = $derived(hasRole(auth.currentUser, "admin"));
 
   const VALID_TABS = ["grid", "assess", "import", "config"];
-  let tabParam = $derived($page.url.searchParams.get("tab") ?? "");
+  let tabParam = $derived(page.url.searchParams.get("tab") ?? "");
   let tab = $derived(VALID_TABS.includes(tabParam) ? tabParam : "grid");
   // Don't downgrade admin tabs before auth finishes loading.
   let activeTab = $derived(
@@ -30,7 +30,7 @@
   let selectedTerm = $state("Term 1");
 
   onMount(() => {
-    if (!$page.url.searchParams.get("tab")) {
+    if (!page.url.searchParams.get("tab")) {
       goto("/hpc?tab=grid", { replaceState: true });
     }
   });

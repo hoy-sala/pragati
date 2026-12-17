@@ -24,7 +24,7 @@
 		placeholder?: string;
 		label?: string;
 		id?: string;
-		icon?: import('svelte').ComponentType;
+		icon?: import('svelte').Component<any>;
 		clearable?: boolean;
 		disabled?: boolean;
 		size?: 'sm' | 'md';

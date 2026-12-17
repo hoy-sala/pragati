@@ -16,7 +16,7 @@ Browser → http://localhost:5050 (SvelteKit SSR/SPA)
 
 | Layer | Stack |
 |-------|-------|
-| Frontend | SvelteKit 2 + Svelte 5 (runes), TypeScript, Tailwind CSS 3, Vite 5, adapter-node |
+| Frontend | SvelteKit 3 + Svelte 5 (runes), TypeScript 6, Tailwind CSS 3, Vite 8 (Rolldown), adapter-node 6 |
 | Backend | Go 1.23, chi router, pgx (PostgreSQL), JWT auth, zerolog |
 | Database | PostgreSQL 16 (pgcrypto, uuid-ossp, pg_trgm extensions) |
 | Cache | Redis 7 |
@@ -66,7 +66,7 @@ pragati/
 │   │   └── routes/                # File-based pages (see table below)
 │   ├── static/fonts/, logos/
 │   ├── package.json
-│   ├── svelte.config.js
+│   ├── vite.config.ts         # SvelteKit 3 + adapter config, chunk warning limit
 │   └── tailwind.config.js
 ├── docker-compose.yml             # Canonical Compose file (repo root)
 ├── docker/Dockerfile.api, Dockerfile.web
@@ -100,11 +100,7 @@ npm run lint                   # Prettier check
 npm test -- --run              # Vitest (single run; unit tests live in src/lib/utils)
 ```
 
-**Known svelte-check issues:**
-- `Pagination.svelte:54` — pre-existing TS error (string|number not assignable to number)
-- `Sidebar.svelte:163` — quoted attribute warning
-- `mentors/logs/+page.svelte:89,93` — label association warnings
-- `settings/+page.svelte:311,314` — dialog role + label warnings
+`svelte-check` passes with 0 errors and 0 warnings. `npm run build` runs `svelte-kit sync` first so the generated tsconfig exists.
 
 ### Docker
 
@@ -212,9 +208,15 @@ All components use Svelte 5 runes (NOT traditional stores):
 
 State files use `.svelte.ts` extension (e.g., `auth.svelte.ts`, `client.svelte.ts`).
 
+### SvelteKit 3 setup
+
+- Project config lives in `frontend/vite.config.ts` via `sveltekit({ adapter: ... })`; `svelte.config.js` no longer exists
+- `tsconfig.json` extends `$app/tsconfig`
+- Library imports use `#lib/...` (declared in `frontend/package.json` `imports`), not the removed `$lib` alias
+
 ### Component Library
 
-Reusable components in `$lib/components/`:
+Reusable components in `#lib/components/` (package subpath import declared in `frontend/package.json`):
 - **Button** — variants: primary/secondary/danger/ghost, sizes: sm/md/lg, loading state
 - **Select** — custom dropdown with portal, searchable, clearable
 - **Pagination** — client-side pagination with ellipsis
@@ -224,7 +226,7 @@ Reusable components in `$lib/components/`:
 ### API Client
 
 ```typescript
-import { api, apiUrl } from '$lib/api/client.svelte';
+import { api, apiUrl } from '#lib/api/client.svelte';
 
 // Standard call (auto-adds auth header, handles 401 refresh)
 const res = await api<T>('GET', '/students');
@@ -403,7 +405,7 @@ No CD pipeline — deployment is manual via scripts or SSH.
 5. **quiz_attempts.user_id FK dropped** — migration 007 intentionally drops this FK because attempts can reference either `users` or `students`
 6. **KaTeX requires `\(...\)` / `\[...\]` delimiters** — NOT `$...$` or `$$...$$`. No escaping of `~` `=` `{` `}` inside math zones
 7. **Copy button on HTTP** — clipboard API unavailable on plain HTTP; uses `execCommand('copy')` fallback
-8. **svelte-check has 1 pre-existing error** — Pagination.svelte:54 TS issue; all warnings are non-blocking
+8. **`svelte-check` is clean** after the Kit 3 migration; dependencies are updated with `npm audit` at 0 vulnerabilities
 9. **Git push may fail if GitHub unreachable** — use `git bundle` + plink stdin transfer as fallback
 10. **Sidebar active state** — uses longest-prefix-wins, not naive `startsWith`; currently all nav items are top-level (child routes are in-page tabs), so parent items stay active on child pages — the longer-href check is defensive
 11. **API base is hardcoded in `client.svelte.ts`** — `VITE_API_URL` is unused and was removed from Compose/Dockerfile; browser uses `http://{hostname}:9090`, SSR uses `http://api:9090`. Do not reintroduce the stale `http://api:5050` value.

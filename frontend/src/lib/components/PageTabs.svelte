@@ -1,13 +1,13 @@
 <script lang="ts">
-	import { page } from '$app/stores';
-	import type { PageTab } from '$lib/utils/tabs';
+	import { page } from '$app/state';
+	import type { PageTab } from '#lib/utils/tabs';
 
 	let { tabs, role = '', active }: { tabs: PageTab[]; role?: string; active?: string } = $props();
 
 	let visible = $derived(tabs.filter((t) => !t.roles || t.roles.includes(role)));
 
 	function currentUrl(): string {
-		return $page.url.pathname + $page.url.search;
+		return page.url.pathname + page.url.search;
 	}
 
 	function splitHref(href: string): { path: string; search: string } {
@@ -20,7 +20,7 @@
 		const cur = currentUrl();
 		if (cur === href) return true;
 		const { path, search } = splitHref(href);
-		const curPath = $page.url.pathname;
+		const curPath = page.url.pathname;
 		if (search) return false; // query tabs only match exactly
 		if (curPath === path) return true;
 		if (!curPath.startsWith(path + '/')) return false;

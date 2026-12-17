@@ -1,5 +1,5 @@
-import { api, setTokens, clearTokens, loadTokens } from '$lib/api/client.svelte';
-import type { User, Student, StudentLoginResponse } from '$lib/types';
+import { api, setTokens, clearTokens, loadTokens } from '#lib/api/client.svelte';
+import type { User, Student, StudentLoginResponse } from '#lib/types';
 
 let currentUser: User | Student | null = $state(null);
 let isAuthenticated = $derived(currentUser !== null);

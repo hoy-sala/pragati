@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { toastStore } from '$lib/stores/toast.svelte';
+	import { toastStore } from '#lib/stores/toast.svelte';
 	import { CheckCircle2, XCircle, Info, X } from 'lucide-svelte';
 
 	const icons = { success: CheckCircle2, error: XCircle, info: Info };

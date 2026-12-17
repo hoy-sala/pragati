@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { getAuthState, logout } from '$lib/stores/auth.svelte';
-	import { page } from '$app/stores';
+	import { getAuthState, logout } from '#lib/stores/auth.svelte';
+	import { page } from '$app/state';
 	import { LogOut, GraduationCap } from 'lucide-svelte';
 	import {
 		NAV_SECTIONS, visibleSections, isNavActive, allHrefs,
 		userDisplayName, userInitials, roleTitle, effectiveRole,
 		type NavItem
-	} from '$lib/utils/nav';
+	} from '#lib/utils/nav';
 
 	const auth = getAuthState();
 
@@ -32,7 +32,7 @@
 	let hrefs = $derived(allHrefs(NAV_SECTIONS));
 
 	function isActive(href: string): boolean {
-		return isNavActive(href, $page.url.pathname, $page.url.search, hrefs);
+		return isNavActive(href, page.url.pathname, page.url.search, hrefs);
 	}
 
 	function isSectionActive(items: NavItem[]): boolean {

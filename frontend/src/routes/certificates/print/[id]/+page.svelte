@@ -1,11 +1,11 @@
 <script lang="ts">
-	import { api, apiUrl } from '$lib/api/client.svelte';
-	import type { CertificateDetail } from '$lib/types';
-	import { page } from '$app/stores';
+	import { api, apiUrl } from '#lib/api/client.svelte';
+	import type { CertificateDetail } from '#lib/types';
+	import { page } from '$app/state';
 	import { onMount } from 'svelte';
-	import Button from '$lib/components/Button.svelte';
+	import Button from '#lib/components/Button.svelte';
 
-	const certId = $page.params.id;
+	const certId = page.params.id;
 
 	let cert = $state<CertificateDetail | null>(null);
 	let loading = $state(true);

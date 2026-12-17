@@ -1,16 +1,16 @@
 <script lang="ts">
-	import { api } from '$lib/api/client.svelte';
-	import type { QuizAttempt } from '$lib/types';
-	import { page } from '$app/stores';
+	import { api } from '#lib/api/client.svelte';
+	import type { QuizAttempt } from '#lib/types';
+	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { onMount, onDestroy } from 'svelte';
 	import { X, ChevronLeft, ChevronRight, Check } from 'lucide-svelte';
-	import Button from '$lib/components/Button.svelte';
-	import Modal from '$lib/components/Modal.svelte';
-	import EmptyState from '$lib/components/EmptyState.svelte';
-	import MathText from '$lib/components/MathText.svelte';
+	import Button from '#lib/components/Button.svelte';
+	import Modal from '#lib/components/Modal.svelte';
+	import EmptyState from '#lib/components/EmptyState.svelte';
+	import MathText from '#lib/components/MathText.svelte';
 
-	const quizId = $page.params.id;
+	const quizId = page.params.id;
 
 	let attempt = $state<QuizAttempt | null>(null);
 	let questions = $state<any[]>([]);

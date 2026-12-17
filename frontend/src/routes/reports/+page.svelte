@@ -1,20 +1,20 @@
 <script lang="ts">
-	import { api } from '$lib/api/client.svelte';
+	import { api } from '#lib/api/client.svelte';
 	import { GraduationCap, Printer, FileText, HeartHandshake } from 'lucide-svelte';
-	import Select from '$lib/components/Select.svelte';
-	import Button from '$lib/components/Button.svelte';
-	import PageHeader from '$lib/components/PageHeader.svelte';
-	import PageTabs from '$lib/components/PageTabs.svelte';
-	import { REPORT_TABS } from '$lib/utils/tabs';
-	import { page } from '$app/stores';
-	import type { Class } from '$lib/types';
+	import Select from '#lib/components/Select.svelte';
+	import Button from '#lib/components/Button.svelte';
+	import PageHeader from '#lib/components/PageHeader.svelte';
+	import PageTabs from '#lib/components/PageTabs.svelte';
+	import { REPORT_TABS } from '#lib/utils/tabs';
+	import { page } from '$app/state';
+	import type { Class } from '#lib/types';
 	import { onMount } from 'svelte';
-	import { getAuthState } from '$lib/stores/auth.svelte';
-	import { effectiveRole } from '$lib/utils/roles';
+	import { getAuthState } from '#lib/stores/auth.svelte';
+	import { effectiveRole } from '#lib/utils/roles';
 
 	type Tab = 'marksheet' | 'report' | 'mentors';
 	const REPORT_VIEWS: Tab[] = ['marksheet', 'report', 'mentors'];
-	let viewParam = $derived($page.url.searchParams.get('view') ?? '');
+	let viewParam = $derived(page.url.searchParams.get('view') ?? '');
 	let activeTab: Tab = $derived(REPORT_VIEWS.includes(viewParam as Tab) ? (viewParam as Tab) : 'marksheet');
 
 	let classes = $state<Class[]>([]);

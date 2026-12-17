@@ -1,15 +1,15 @@
 <script lang="ts">
-	import { api } from '$lib/api/client.svelte';
-	import type { QuizResultData } from '$lib/types';
-	import { page } from '$app/stores';
+	import { api } from '#lib/api/client.svelte';
+	import type { QuizResultData } from '#lib/types';
+	import { page } from '$app/state';
 	import { goto } from '$app/navigation';
 	import { onMount } from 'svelte';
 	import { ListChecks } from 'lucide-svelte';
-	import Button from '$lib/components/Button.svelte';
-	import EmptyState from '$lib/components/EmptyState.svelte';
-	import MathText from '$lib/components/MathText.svelte';
+	import Button from '#lib/components/Button.svelte';
+	import EmptyState from '#lib/components/EmptyState.svelte';
+	import MathText from '#lib/components/MathText.svelte';
 
-	const attemptId = $page.params.attemptId;
+	const attemptId = page.params.attemptId;
 
 	let result = $state<QuizResultData | null>(null);
 	let loading = $state(true);

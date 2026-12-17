@@ -1,12 +1,12 @@
 <script lang="ts">
-  import { api, apiUrl } from "$lib/api/client.svelte";
-  import type { Class, AcademicYear } from "$lib/types";
+  import { api, apiUrl } from "#lib/api/client.svelte";
+  import type { Class, AcademicYear } from "#lib/types";
   import { onMount } from "svelte";
-  import Select from "$lib/components/Select.svelte";
-  import Button from "$lib/components/Button.svelte";
-  import SearchFilter from "$lib/components/SearchFilter.svelte";
-  import EmptyState from "$lib/components/EmptyState.svelte";
-  import { toast } from "$lib/stores/toast.svelte";
+  import Select from "#lib/components/Select.svelte";
+  import Button from "#lib/components/Button.svelte";
+  import SearchFilter from "#lib/components/SearchFilter.svelte";
+  import EmptyState from "#lib/components/EmptyState.svelte";
+  import { toast } from "#lib/stores/toast.svelte";
 
   let {
     cls = $bindable(""),

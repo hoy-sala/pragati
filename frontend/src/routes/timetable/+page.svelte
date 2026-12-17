@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { WEEKLY_TIMETABLE, SUBJECT_INFO, WEEKDAY_TIMES, SAT_TIMES, DAY_LABELS, BREAK_CODES, ACTIVITY_CODES, TEACHER_NAMES } from './timetable.data';
-	import Select from '$lib/components/Select.svelte';
+	import Select from '#lib/components/Select.svelte';
 
 	let activeClass = $state(0);
 	let showAll = $state(true);

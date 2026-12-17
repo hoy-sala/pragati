@@ -1,4 +1,4 @@
-import type { Student, User } from '$lib/types';
+import type { Student, User } from '#lib/types';
 
 /** Mirrors Sidebar's role derivation: students are identified by first_name, staff by role. */
 export function effectiveRole(user: User | Student | null | undefined): string {
